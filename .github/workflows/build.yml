@@ -37,3 +37,9 @@ jobs:
         run: |
           cp proyek/app/build/outputs/apk/release/app-release.apk Penghasilanku.apk
           gh release create "v$GITHUB_RUN_NUMBER" Penghasilanku.apk --title "Penghasilanku v$GITHUB_RUN_NUMBER" --notes "Download Penghasilanku.apk lalu pasang di HP."
+
+      - name: Simpan APK di Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: Penghasilanku
+          path: Penghasilanku.apk
